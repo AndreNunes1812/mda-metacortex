@@ -1,0 +1,53 @@
+# PR do time Nyx — barrado pela revisão de Segurança & Compliance
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: NyxAPI
+  namespace: production
+  labels:
+    app: NyxAPI
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nyx-api
+  template:
+    metadata:
+      labels:
+        app: nyxapi
+    spec:
+      containers:
+        - name: app
+          image: docker.io/nyx/api:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: LOG_LEVEL
+              value: info
+            - name: DATABASE_URL
+              value: "postgres://nyx:s3nh4-do-banco@pg.nyx-prod.svc:5432/nyx"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+          securityContext:
+            privileged: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: NyxAPI
+  namespace: production
+  labels:
+    app: NyxAPI
+spec:
+  type: LoadBalancer
+  selector:
+    app: nyx-api
+  ports:
+    - port: 80
+      targetPort: 80

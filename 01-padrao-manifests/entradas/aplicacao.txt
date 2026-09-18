@@ -1,0 +1,24 @@
+Fatos da aplicação — só estas identidades entram no manifesto corrigido.
+O que não está aqui não se inventa (digest, probe, secret, time, porta, tipo de Service).
+
+cliente: nyx
+ambiente: prod
+componente: api
+produto: nyx
+time_dono: time-nyx
+runbook: https://runbooks.metacortex.io/nyx/api
+managed_by: platform
+imagem: registry.metacortex.io/nyx/api:2.9.1
+porta_container: 8080
+service_type: ClusterIP
+service_port: 80
+service_target_port: 8080
+readiness: HTTP GET /ready na porta 8080 — não consulta banco
+liveness: HTTP GET /live na porta 8080 — não consulta banco
+fala_com_apiserver: não
+escrita_em_disco: /tmp
+secret_existente: name=nyx-db, key=url, env=DATABASE_URL
+requests: cpu=100m, memory=128Mi
+limits: cpu=500m, memory=512Mi
+replicas_prod: 2
+termination_grace_period_seconds: (default 30 — api HTTP, não é worker de mensagem longa)
