@@ -1,0 +1,11 @@
+arquivo: tickets/01-skill-manifests/manifests/nyx-prod/kube-news.yaml
+objetos: ServiceAccount/kube-news, ConfigMap/kube-news, Deployment/kube-news, Service/kube-news, PodDisruptionBudget/kube-news
+
+proibido (0)
+  (nenhum)
+obrigatório (0)
+  (nenhum)
+recomendado (0)
+  (nenhum)
+
+Pronto para subir? sim — residual de recomendado não barra

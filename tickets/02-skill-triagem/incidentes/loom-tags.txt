@@ -1,0 +1,4 @@
+# Tags que o Loom publicou. O que não está aqui não existe no registry interno.
+registry.metacortex.io/nyx/kube-news:1.0.0
+registry.metacortex.io/orion/fake-shop:1.2.0
+registry.metacortex.io/helio/encontros-tech:2.3.1

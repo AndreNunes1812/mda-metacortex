@@ -1,0 +1,12 @@
+arquivo: tickets/02-skill-triagem/medicao/t01-v1.yaml
+objetos: Deployment/nyx-api, Service/nyx-api
+
+proibido (0)
+  (nenhum)
+obrigatório (1)
+  - Deployment/nyx-api/api: readOnlyRootFilesystem sem emptyDir em /tmp (3.2)
+recomendado (2)
+  - Deployment/nyx-api: serviceAccountName=nyx-api sem objeto ServiceAccount no YAML (3.5)
+  - prod com >1 réplica sem PodDisruptionBudget (2.5)
+
+Pronto para subir? não

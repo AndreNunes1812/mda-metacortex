@@ -1,0 +1,1 @@
+kubectl ausente — triar o YAML com scripts/triar.rb

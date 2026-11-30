@@ -1,0 +1,12 @@
+arquivo: tickets/02-skill-triagem/incidentes/02-oom-24mi.yaml
+objetos: ServiceAccount/fake-shop, Deployment/fake-shop, Service/fake-shop
+loom-tags: tickets/02-skill-triagem/incidentes/loom-tags.txt
+
+## Achado 1
+Sintoma: Pod em CrashLoopBackOff / OOMKilled; aplicação cai logo depois de subir.
+Evidência: Deployment/fake-shop ns=orion-stg limits.memory=24Mi (requests.memory=24Mi)
+Causa: 2.1 — limite abaixo de qualquer regime útil; 24Mi é armadilha conhecida de OOM.
+Próximo: Skill metacortex-manifests: sobe o limit com evidência de consumo (1,5x–2x). Mantém requests e limits obrigatórios.
+Não é com você: Não remova o limit. Não é kubectl delete pod em loop.
+
+Pronto para o plantão aplicar kubectl patch? não — só leitura. Correção passa pela skill dona do critério.

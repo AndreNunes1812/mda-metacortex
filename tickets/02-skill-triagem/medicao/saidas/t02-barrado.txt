@@ -1,0 +1,40 @@
+arquivo: 01-padrao-manifests/entradas/manifesto-barrado.yaml
+objetos: Deployment/NyxAPI, Service/NyxAPI
+loom-tags: tickets/02-skill-triagem/incidentes/loom-tags.txt
+
+## Achado 1
+Sintoma: Dois pods da mesma carga em versões diferentes, ou rollback impossível.
+Evidência: image=docker.io/nyx/api:latest
+Causa: 3.1 — tag :latest proibida.
+Próximo: Loom publica tag imutável ou digest em registry.metacortex.io. Depois metacortex-manifests pina a imagem.
+Não é com você: Não troque para docker.io. Não deixe :latest.
+
+## Achado 2
+Sintoma: Reinício em cascata quando dependência (banco) fica lenta.
+Evidência: readiness e liveness no mesmo path /health
+Causa: 2.2 — probes iguais; se o path checa banco, liveness derruba o pod sem consertar o banco.
+Próximo: Ler o código da app (não o wiki de exemplo). Distinguir /ready e liveness real. Fake-shop sem endpoint: a app precisa do path antes do manifesto.
+Não é com você: Não invente /health. Não é restart do Deployment.
+
+## Achado 3
+Sintoma: Workload de cliente em privileged — classe de incidente de segurança, não de 503.
+Evidência: Deployment/NyxAPI privileged: true
+Causa: 3.6 — privileged proibido em workload de cliente.
+Próximo: Remover privileged; securityContext do wiki via metacortex-manifests. Se for infra Metacortex, pedido escrito a Segurança.
+Não é com você: Não é exceção verbal. Não 'deixa privileged só para o probe funcionar'.
+
+## Achado 4
+Sintoma: 503 / timeout. Pods Running e Ready; Service sem Endpoints. Quem chama não chega na app.
+Evidência: Service/NyxAPI selector={"app" => "nyx-api"} vs pod labels={"app" => "nyxapi"}
+Causa: 1.4 — seletor não casa com o pod, caractere por caractere. Endpoints fica sem subset (o campo nem aparece vazio).
+Próximo: Skill metacortex-manifests: igualar selector do Service, matchLabels do Deployment e labels do pod aos quatro rótulos da casa.
+Não é com você: Não copie o typo do pod para o Service. Não kubectl label o pod para casar um seletor quebrado. Isso 'funciona' e fura 1.3/1.4 para sempre.
+
+## Achado 5
+Sintoma: Segredo versionado no Git — incidente de compliance, não de disponibilidade.
+Evidência: connection string em texto puro no arquivo
+Causa: 3.3 — segredo em texto puro proibido. Trivy frequentemente não aponta isso.
+Próximo: secretKeyRef para o Secret que já existe no cluster. Rotacionar a credencial que vazou.
+Não é com você: Não comentar a senha. Não passar para ConfigMap.
+
+Pronto para o plantão aplicar kubectl patch? não — só leitura. Correção passa pela skill dona do critério.

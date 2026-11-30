@@ -1,0 +1,6 @@
+arquivo: tickets/01-skill-manifests/manifests/nyx-prod/kube-news.yaml
+objetos: ServiceAccount/kube-news, ConfigMap/kube-news, Deployment/kube-news, Service/kube-news, PodDisruptionBudget/kube-news
+loom-tags: tickets/02-skill-triagem/incidentes/loom-tags.txt
+
+Nenhum incidente de triagem neste YAML.
+Pronto para o plantão? sim — residual (digest, consumo) não é triagem.

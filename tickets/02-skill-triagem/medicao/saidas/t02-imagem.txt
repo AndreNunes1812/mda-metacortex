@@ -1,0 +1,12 @@
+arquivo: tickets/02-skill-triagem/incidentes/03-imagem-ausente.yaml
+objetos: ServiceAccount/encontros-tech, Deployment/encontros-tech, Service/encontros-tech
+loom-tags: tickets/02-skill-triagem/incidentes/loom-tags.txt
+
+## Achado 1
+Sintoma: Pod Pending / ErrImagePull / ImagePullBackOff. Release anunciou tag que o registry não tem.
+Evidência: image=registry.metacortex.io/helio/encontros-tech:2.4.0 ausente em tickets/02-skill-triagem/incidentes/loom-tags.txt
+Causa: Tag inexistente no Loom — não é falha da aplicação nem de seletor.
+Próximo: Loom constrói e publica a tag. Plantão não inventa outra registry.
+Não é com você: Não pin :latest. Não mude o image: para registry público.
+
+Pronto para o plantão aplicar kubectl patch? não — só leitura. Correção passa pela skill dona do critério.

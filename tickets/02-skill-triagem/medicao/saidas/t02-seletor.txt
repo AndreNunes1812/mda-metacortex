@@ -1,0 +1,12 @@
+arquivo: tickets/02-skill-triagem/incidentes/01-seletor.yaml
+objetos: ServiceAccount/kube-news, ConfigMap/kube-news, Deployment/kube-news, Service/kube-news, PodDisruptionBudget/kube-news
+loom-tags: tickets/02-skill-triagem/incidentes/loom-tags.txt
+
+## Achado 1
+Sintoma: 503 / timeout. Pods Running e Ready; Service sem Endpoints. Quem chama não chega na app.
+Evidência: Service/kube-news selector={"app" => "kubenews"} vs pod labels={"app" => "kube-news", "app.kubernetes.io/name" => "kube-news", "app.kubernetes.io/instance" => "nyx-prod", "app.kubernetes.io/part-of" => "nyx", "app.kubernetes.io/managed-by" => "platform"}
+Causa: 1.4 — seletor não casa com o pod, caractere por caractere. Endpoints fica sem subset (o campo nem aparece vazio).
+Próximo: Skill metacortex-manifests: igualar selector do Service, matchLabels do Deployment e labels do pod aos quatro rótulos da casa.
+Não é com você: Não copie o typo do pod para o Service. Não kubectl label o pod para casar um seletor quebrado. Isso 'funciona' e fura 1.3/1.4 para sempre.
+
+Pronto para o plantão aplicar kubectl patch? não — só leitura. Correção passa pela skill dona do critério.
