@@ -1,0 +1,45 @@
+# Roster — estado desejado (o que o Construct entregou).
+# Sem senha, sem chave.
+hosts:
+  - id: nyx-prod-app-01
+    cliente: nyx
+    ambiente: prod
+    role: app
+    hostname: nyx-prod-app-01
+    os_id: ubuntu
+    os_version: "22.04"
+    kernel: "5.15.0-91-generic"
+    packages:
+      - name: nginx
+        version: "1.18.0-6ubuntu14"
+    ssh:
+      host: 10.20.1.11
+      user: ubuntu
+  - id: orion-stg-app-01
+    cliente: orion
+    ambiente: stg
+    role: app
+    hostname: orion-stg-app-01
+    os_id: ubuntu
+    os_version: "22.04"
+    kernel: "5.15.0-91-generic"
+    packages:
+      - name: python3
+        version: "3.10.12-1~22.04"
+    ssh:
+      host: 10.20.2.21
+      user: ubuntu
+  - id: helio-dev-app-01
+    cliente: helio
+    ambiente: dev
+    role: app
+    hostname: helio-dev-app-01
+    os_id: ubuntu
+    os_version: "22.04"
+    kernel: "5.15.0-91-generic"
+    packages:
+      - name: python3
+        version: "3.10.12-1~22.04"
+    ssh:
+      host: 10.20.3.31
+      user: ubuntu

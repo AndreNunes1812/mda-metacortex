@@ -1,0 +1,85 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/roster"
+require "json"
+require "optparse"
+
+ROOT = Roster::ROOT
+
+def opts_from!(argv)
+  options = {
+    catalog: File.join(ROOT, "catalog/hosts.yaml"),
+    fixtures: File.join(ROOT, "fixtures"),
+    transport: ENV.fetch("ROSTER_TRANSPORT", "fixture"),
+    json: false
+  }
+  OptionParser.new do |o|
+    o.banner = "uso: roster inventory|drift [--transport fixture|ssh] [--json]"
+    o.on("--transport NAME") { |v| options[:transport] = v }
+    o.on("--catalog PATH") { |v| options[:catalog] = v }
+    o.on("--fixtures PATH") { |v| options[:fixtures] = v }
+    o.on("--json") { options[:json] = true }
+  end.parse!(argv)
+  options
+end
+
+def rows(options)
+  Roster.scan(
+    catalog_path: options[:catalog],
+    fixtures_dir: options[:fixtures],
+    transport_name: options[:transport]
+  )
+end
+
+cmd = ARGV.shift
+options = opts_from!(ARGV)
+
+case cmd
+when "inventory"
+  data = rows(options)
+  if options[:json]
+    puts JSON.pretty_generate(data.map do |r|
+      h = r[:host]
+      o = r[:observed]
+      {
+        id: h.id, cliente: h.cliente, ambiente: h.ambiente,
+        desired_hostname: h.hostname,
+        observed_hostname: o.hostname, kernel: o.kernel,
+        os: "#{o.os_id} #{o.os_version}", reachable: o.reachable, error: o.error
+      }
+    end)
+  else
+    puts format("%-22s %-8s %-6s %-24s %-22s %s", "ID", "CLIENTE", "ENV", "HOSTNAME", "KERNEL", "OK")
+    data.each do |r|
+      h, o = r[:host], r[:observed]
+      puts format("%-22s %-8s %-6s %-24s %-22s %s", h.id, h.cliente, h.ambiente, o.hostname || "-", o.kernel || "-", o.reachable ? "sim" : "não")
+    end
+  end
+  exit 0
+when "drift"
+  data = rows(options)
+  items = data.flat_map { |r| r[:drift] }
+  if options[:json]
+    puts JSON.pretty_generate(items.map { |i| { id: i.id, field: i.field, desired: i.desired, observed: i.observed } })
+  elsif items.empty?
+    puts "sem drift"
+  else
+    puts format("%-22s %-18s %-28s %s", "ID", "CAMPO", "DESEJADO", "OBSERVADO")
+    items.each do |i|
+      puts format("%-22s %-18s %-28s %s", i.id, i.field, i.desired, i.observed)
+    end
+  end
+  exit(items.empty? ? 0 : 1)
+when "audit-script"
+  hits = Roster.script_write_violations
+  if hits.empty?
+    puts "observe.sh somente leitura"
+    exit 0
+  end
+  warn "verbos de escrita: #{hits}"
+  exit 1
+else
+  warn "uso: roster inventory|drift|audit-script"
+  exit 2
+end

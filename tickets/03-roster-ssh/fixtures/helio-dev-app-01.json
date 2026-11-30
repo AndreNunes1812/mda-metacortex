@@ -1,0 +1,11 @@
+{
+  "id": "helio-dev-app-01",
+  "reachable": true,
+  "hostname": "helio-dev-app-01-old",
+  "os_id": "ubuntu",
+  "os_version": "22.04",
+  "kernel": "5.15.0-91-generic",
+  "packages": {
+    "python3": "3.8.10-0ubuntu1"
+  }
+}

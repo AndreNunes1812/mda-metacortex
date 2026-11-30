@@ -1,0 +1,11 @@
+{
+  "id": "nyx-prod-app-01",
+  "reachable": true,
+  "hostname": "nyx-prod-app-01",
+  "os_id": "ubuntu",
+  "os_version": "22.04",
+  "kernel": "5.15.0-91-generic",
+  "packages": {
+    "nginx": "1.18.0-6ubuntu14"
+  }
+}

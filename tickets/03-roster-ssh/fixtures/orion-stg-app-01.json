@@ -1,0 +1,11 @@
+{
+  "id": "orion-stg-app-01",
+  "reachable": true,
+  "hostname": "orion-stg-app-01",
+  "os_id": "ubuntu",
+  "os_version": "22.04",
+  "kernel": "6.8.0-40-generic",
+  "packages": {
+    "python3": "3.10.12-1~22.04"
+  }
+}
