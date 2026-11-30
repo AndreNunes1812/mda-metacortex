@@ -6,4 +6,5 @@ O parque revisa todo manifesto que sobe para qualquer cluster. As regras vivem n
 
 | # | Item | Dono da dor | Status |
 |---|------|-------------|--------|
-| 01 | [Padrão de Manifests](01-padrao-manifests/) | Segurança & Compliance | Entregue |
+| 01 | [Padrão de Manifests](01-padrao-manifests/) (prompt gerar/verificar/refinar) | Segurança & Compliance | Entregue |
+| T01 | [Skill do padrão de manifests](tickets/01-skill-manifests/) | Segurança & Compliance | Em andamento |

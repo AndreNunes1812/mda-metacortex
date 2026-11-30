@@ -1,0 +1,49 @@
+Fatos extraídos de https://github.com/KubeDev/kube-news (ref main).
+O que não está aqui não se inventa (digest, path de probe, secret, porta, tipo de Service).
+
+fonte: https://github.com/KubeDev/kube-news
+ref: main
+cliente: nyx
+ambiente: prod
+componente: kube-news
+produto: nyx
+time_dono: time-nyx
+runbook: (não publicado no projeto)
+managed_by: platform
+
+linguagem: Node.js + Express (src/server.js, src/package.json)
+porta_container: 8080
+service_type: ClusterIP
+service_port: 80
+service_target_port: 8080
+
+readiness: HTTP GET /ready na porta 8080 — in-memory (src/system-life.js), não consulta banco
+liveness: HTTP GET /health na porta 8080 — process up + hostname (src/system-life.js), não consulta banco
+nao_usar_como_probe: /metrics
+
+fala_com_apiserver: não
+escrita_em_disco: não evidenciada no código; Node com readOnlyRootFilesystem precisa de emptyDir em /tmp
+
+env_configmap:
+  DB_DATABASE: kubedevnews
+  DB_USERNAME: kubedevnews
+  DB_HOST: kube-news-db
+  DB_PORT: "5432"
+  DB_SSL_REQUIRE: "false"
+
+env_secret:
+  DB_PASSWORD:
+    secret: kube-news-db
+    key: password
+# A senha default publicada no README/código NÃO entra no YAML, nem em comentário.
+
+imagem: registry.metacortex.io/nyx/kube-news:1.0.0
+# version 1.0.0 veio de src/package.json. Repo não tem Dockerfile nem digest. Loom publica.
+
+requests: cpu=100m, memory=128Mi
+limits: cpu=500m, memory=512Mi
+replicas_prod: 2
+termination_grace_period_seconds: (default 30 — HTTP, não é worker de mensagem longa)
+
+postgres: dependência obrigatória da app; objeto de banco fica fora deste manifesto (Construct / DBA).
+Secret kube-news-db é criado fora do Git.
