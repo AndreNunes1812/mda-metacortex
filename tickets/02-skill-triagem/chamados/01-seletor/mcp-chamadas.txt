@@ -1,0 +1,7 @@
+kubectl_get {'resourceType': 'deployments', 'namespace': 'nyx-prod', 'output': 'yaml'} -> 01-deployments.json (5535 bytes)
+kubectl_get {'resourceType': 'pods', 'namespace': 'nyx-prod', 'output': 'json'} -> 02-pods.json (375 bytes)
+kubectl_get {'resourceType': 'services', 'namespace': 'nyx-prod', 'output': 'yaml'} -> 03-services.yaml (1356 bytes)
+kubectl_get {'resourceType': 'endpoints', 'namespace': 'nyx-prod', 'output': 'yaml'} -> 04-endpoints.yaml (631 bytes)
+kubectl_get {'resourceType': 'events', 'namespace': 'nyx-prod', 'fieldSelector': 'type=Warning', 'output': 'json'} -> 05-events.json (4103 bytes)
+kubectl_describe pods/kube-news-6787b876bd-dpf8j
+kubectl_describe pods/kube-news-6787b876bd-t4fpw

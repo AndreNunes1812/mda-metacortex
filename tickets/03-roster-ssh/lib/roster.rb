@@ -3,6 +3,7 @@
 require "json"
 require "yaml"
 require "open3"
+require_relative "baseline"
 
 module Roster
   ROOT = File.expand_path("..", __dir__)
@@ -26,7 +27,8 @@ module Roster
   )
 
   Observed = Struct.new(
-    :id, :reachable, :hostname, :os_id, :os_version, :kernel, :packages, :error,
+    :id, :reachable, :hostname, :os_id, :os_version, :kernel, :packages,
+    :sshd, :files, :error,
     keyword_init: true
   )
 
@@ -69,7 +71,7 @@ module Roster
     def observe(host)
       file = File.join(@dir, "#{host.id}.json")
       unless File.file?(file)
-        return Observed.new(id: host.id, reachable: false, error: "fixture ausente: #{file}", packages: {})
+        return Observed.new(id: host.id, reachable: false, error: "fixture ausente: #{file}", packages: {}, sshd: {}, files: {})
       end
       raw = JSON.parse(File.read(file))
       Observed.new(
@@ -80,6 +82,8 @@ module Roster
         os_version: raw["os_version"].to_s,
         kernel: raw["kernel"],
         packages: raw["packages"] || {},
+        sshd: raw["sshd"] || {},
+        files: raw["files"] || {},
         error: raw["error"]
       )
     end
@@ -93,31 +97,43 @@ module Roster
       cmd += ["-i", key] if key && !key.empty?
       cmd += [target, "bash", "-s"]
       out, err, st = Open3.capture3(*cmd, stdin_data: Roster.observe_script)
-      return Observed.new(id: host.id, reachable: false, error: err.empty? ? st.to_s : err, packages: {}) unless st.success?
+      return Observed.new(id: host.id, reachable: false, error: err.empty? ? st.to_s : err, packages: {}, sshd: {}, files: {}) unless st.success?
 
       parse_observe(host.id, out)
     end
 
     def parse_observe(id, out)
       pkgs = {}
-      in_pkgs = false
+      sshd = {}
+      files = {}
+      section = :fields
       fields = {}
       out.each_line do |line|
         line = line.strip
-        if line == "PACKAGES_BEGIN"
-          in_pkgs = true
-          next
+        case line
+        when "PACKAGES_BEGIN" then section = :pkgs; next
+        when "PACKAGES_END" then section = :fields; next
+        when "SSHD_BEGIN" then section = :sshd; next
+        when "SSHD_END" then section = :fields; next
+        when "FILES_BEGIN" then section = :files; next
+        when "FILES_END" then section = :fields; next
         end
-        if line == "PACKAGES_END"
-          in_pkgs = false
-          next
-        end
-        if in_pkgs
+        case section
+        when :pkgs
           name, ver = line.split(" ", 2)
           pkgs[name] = ver.to_s if name
-        elsif line.include?("=")
+        when :sshd
           k, v = line.split("=", 2)
-          fields[k] = v
+          sshd[k] = v if k
+        when :files
+          # NAME mode owner group
+          name, mode, owner, group = line.split(" ", 4)
+          files[name] = { "mode" => mode, "owner" => owner, "group" => group } if name && mode
+        else
+          if line.include?("=")
+            k, v = line.split("=", 2)
+            fields[k] = v
+          end
         end
       end
       Observed.new(
@@ -127,7 +143,9 @@ module Roster
         os_id: fields["OS_ID"],
         os_version: fields["OS_VERSION"].to_s,
         kernel: fields["KERNEL"],
-        packages: pkgs
+        packages: pkgs,
+        sshd: sshd,
+        files: files
       )
     end
   end
@@ -166,7 +184,17 @@ module Roster
     t = transport(transport_name, fixtures_dir)
     hosts.map do |h|
       obs = t.observe(h)
-      { host: h, observed: obs, drift: drift_for(h, obs) }
+      rules = obs.reachable ? evaluate_rules(obs) : RULES.map do |rule|
+        RuleVerdict.new(
+          id: rule[:id],
+          titulo: rule[:titulo],
+          veredito: "nao_verificado",
+          esperado: nil,
+          observado: nil,
+          nota: obs.error || "host inacessível"
+        )
+      end
+      { host: h, observed: obs, drift: drift_for(h, obs), baseline: rules }
     end
   end
 end

@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "name": "fake-shop-59d6cd7df-ntsmz",
+      "namespace": "orion-stg",
+      "kind": "Pod",
+      "status": "CrashLoopBackOff",
+      "createdAt": "2026-12-01T16:23:18Z"
+    }
+  ]
+}

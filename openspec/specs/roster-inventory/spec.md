@@ -10,18 +10,23 @@ The CLI SHALL print one row (or JSON object) per host in the catalog, including 
 - WHEN the operator runs `roster inventory --transport fixture`
 - THEN the CLI exits 0 and lists all three host ids
 
-### Requirement: Drift is desired versus observed
-The CLI SHALL report a drift item when hostname, os_id, os_version, kernel or an expected package version differs. Hosts with no differences SHALL be omitted from the drift report. If any drift exists, the process SHALL exit 1.
+### Requirement: Eleven CIS SSH baseline rules
+The CLI SHALL evaluate CIS Distribution Independent Linux controls 5.2.1 through 5.2.11 for every host. Each rule SHALL receive exactly one of `conforme`, `desvio`, or `nao_verificado`. Missing observation SHALL be `nao_verificado`, not `conforme`.
 
-#### Scenario: in-sync host
-- GIVEN observed state equal to the catalog for a host
-- WHEN the operator runs `roster drift --transport fixture`
-- THEN that host is absent from the drift report
+#### Scenario: aligned host
+- GIVEN fixture data matching all eleven expected values
+- WHEN the operator runs `roster baseline --transport fixture`
+- THEN that host has eleven `conforme` verdicts
 
-#### Scenario: kernel drift
-- GIVEN a host whose observed kernel differs from the catalog
-- WHEN the operator runs `roster drift --transport fixture`
-- THEN the report includes that host and field `kernel`, and the CLI exits 1
+#### Scenario: SSH deviation
+- GIVEN PermitRootLogin yes or MaxAuthTries greater than 4
+- WHEN the operator runs `roster baseline`
+- THEN those rules are `desvio` and the CLI exits 1
+
+#### Scenario: unverified files
+- GIVEN no mode/owner for sshd_config in the observation
+- WHEN the operator runs `roster baseline`
+- THEN rule 5.2.1 is `nao_verificado`
 
 ### Requirement: Remote observation is read-only
 The remote script SHALL NOT contain package install, file deletion, service start, or reboot commands.

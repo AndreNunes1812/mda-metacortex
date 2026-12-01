@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "name": "kube-news-6787b876bd-dpf8j",
+      "namespace": "nyx-prod",
+      "kind": "Pod",
+      "status": "Running",
+      "createdAt": "2026-12-01T16:23:16Z"
+    },
+    {
+      "name": "kube-news-6787b876bd-t4fpw",
+      "namespace": "nyx-prod",
+      "kind": "Pod",
+      "status": "Running",
+      "createdAt": "2026-12-01T16:23:18Z"
+    }
+  ]
+}

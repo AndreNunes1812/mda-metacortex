@@ -1,0 +1,66 @@
+Name:             encontros-tech-574cc479fc-6qlfh
+Namespace:        helio-dev
+Priority:         0
+Service Account:  encontros-tech
+Node:             metacortex-control-plane/172.21.0.2
+Start Time:       Tue, 01 Dec 2026 12:21:46 -0400
+Labels:           app=encontros-tech
+                  app.kubernetes.io/instance=helio-dev
+                  app.kubernetes.io/managed-by=platform
+                  app.kubernetes.io/name=encontros-tech
+                  app.kubernetes.io/part-of=helio
+                  pod-template-hash=574cc479fc
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.0.8
+IPs:
+  IP:           10.244.0.8
+Controlled By:  ReplicaSet/encontros-tech-574cc479fc
+Containers:
+  encontros-tech:
+    Container ID:   
+    Image:          registry.metacortex.io/helio/encontros-tech:2.4.0
+    Image ID:       
+    Port:           5000/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   128Mi
+    Liveness:   tcp-socket :5000 delay=0s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  tcp-socket :5000 delay=0s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Environment:
+      DATABASE_URL:  <set to the key 'url' in secret 'encontros-tech-db'>  Optional: false
+    Mounts:
+      /tmp from tmp (rw)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  tmp:
+    Type:        EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:      
+    SizeLimit:   <unset>
+QoS Class:       Burstable
+Node-Selectors:  <none>
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                     From               Message
+  ----     ------     ----                    ----               -------
+  Normal   Scheduled  7m55s                   default-scheduler  Successfully assigned helio-dev/encontros-tech-574cc479fc-6qlfh to metacortex-control-plane
+  Normal   Pulling    5m6s (x5 over 7m50s)    kubelet            spec.containers{encontros-tech}: Pulling image "registry.metacortex.io/helio/encontros-tech:2.4.0"
+  Warning  Failed     5m6s (x5 over 7m49s)    kubelet            spec.containers{encontros-tech}: Failed to pull image "registry.metacortex.io/helio/encontros-tech:2.4.0": failed to pull and unpack image "registry.metacortex.io/helio/encontros-tech:2.4.0": failed to resolve reference "registry.metacortex.io/helio/encontros-tech:2.4.0": failed to do request: Head "https://registry.metacortex.io/v2/helio/encontros-tech/manifests/2.4.0": dial tcp: lookup registry.metacortex.io on 192.168.5.2:53: no such host
+  Warning  Failed     5m6s (x5 over 7m49s)    kubelet            spec.containers{encontros-tech}: Error: ErrImagePull
+  Normal   BackOff    2m47s (x21 over 7m49s)  kubelet            spec.containers{encontros-tech}: Back-off pulling image "registry.metacortex.io/helio/encontros-tech:2.4.0"
+  Warning  Failed     2m47s (x21 over 7m49s)  kubelet            spec.containers{encontros-tech}: Error: ImagePullBackOff

@@ -1,0 +1,69 @@
+{
+  "events": [
+    {
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Liveness probe failed: dial tcp 10.244.0.7:5000: connect: connection refused",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "fake-shop-59d6cd7df-47h2z",
+        "namespace": "orion-stg"
+      },
+      "firstTimestamp": "2026-12-01T16:21:53Z",
+      "lastTimestamp": "2026-12-01T16:21:53Z",
+      "count": 1
+    },
+    {
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: dial tcp 10.244.0.7:5000: connect: connection refused",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "fake-shop-59d6cd7df-47h2z",
+        "namespace": "orion-stg"
+      },
+      "firstTimestamp": "2026-12-01T16:21:52Z",
+      "lastTimestamp": "2026-12-01T16:22:38Z",
+      "count": 9
+    },
+    {
+      "type": "Warning",
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container fake-shop in pod fake-shop-59d6cd7df-47h2z_orion-stg(98f144d3-8493-4b1c-bef7-2a75a07793ce)",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "fake-shop-59d6cd7df-47h2z",
+        "namespace": "orion-stg"
+      },
+      "firstTimestamp": "2026-12-01T16:21:58Z",
+      "lastTimestamp": "2026-12-01T16:22:43Z",
+      "count": 6
+    },
+    {
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: dial tcp 10.244.0.11:5000: connect: connection refused",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "fake-shop-59d6cd7df-ntsmz",
+        "namespace": "orion-stg"
+      },
+      "firstTimestamp": "2026-12-01T16:23:26Z",
+      "lastTimestamp": "2026-12-01T16:26:35Z",
+      "count": 11
+    },
+    {
+      "type": "Warning",
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container fake-shop in pod fake-shop-59d6cd7df-ntsmz_orion-stg(098a3153-feff-4961-ac00-9be30ddad2b4)",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "fake-shop-59d6cd7df-ntsmz",
+        "namespace": "orion-stg"
+      },
+      "firstTimestamp": "2026-12-01T16:23:32Z",
+      "lastTimestamp": "2026-12-01T16:29:29Z",
+      "count": 15
+    }
+  ]
+}

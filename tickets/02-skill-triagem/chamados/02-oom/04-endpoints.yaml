@@ -1,0 +1,32 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    creationTimestamp: "2026-12-01T16:21:42Z"
+    labels:
+      app: fake-shop
+      app.kubernetes.io/instance: orion-stg
+      app.kubernetes.io/managed-by: platform
+      app.kubernetes.io/name: fake-shop
+      app.kubernetes.io/part-of: orion
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    name: fake-shop
+    namespace: orion-stg
+    resourceVersion: "1092"
+    uid: 86eb3797-a6f1-4881-8fcf-0ea83580d070
+  subsets:
+  - notReadyAddresses:
+    - ip: 10.244.0.11
+      nodeName: metacortex-control-plane
+      targetRef:
+        kind: Pod
+        name: fake-shop-59d6cd7df-ntsmz
+        namespace: orion-stg
+        uid: 098a3153-feff-4961-ac00-9be30ddad2b4
+    ports:
+    - port: 5000
+      protocol: TCP
+kind: List
+metadata:
+  resourceVersion: ""

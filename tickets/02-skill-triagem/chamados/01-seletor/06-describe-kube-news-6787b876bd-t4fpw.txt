@@ -1,0 +1,68 @@
+Name:             kube-news-6787b876bd-t4fpw
+Namespace:        nyx-prod
+Priority:         0
+Service Account:  kube-news
+Node:             metacortex-control-plane/172.21.0.2
+Start Time:       Tue, 01 Dec 2026 12:23:19 -0400
+Labels:           app=kube-news
+                  app.kubernetes.io/instance=nyx-prod
+                  app.kubernetes.io/managed-by=platform
+                  app.kubernetes.io/name=kube-news
+                  app.kubernetes.io/part-of=nyx
+                  pod-template-hash=6787b876bd
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.10
+IPs:
+  IP:           10.244.0.10
+Controlled By:  ReplicaSet/kube-news-6787b876bd
+Containers:
+  kube-news:
+    Container ID:   containerd://9190c34343558fa51c2bb83cac8c5b64ce30e6e7eff5b05fcdd679474fd87217
+    Image:          registry.metacortex.io/nyx/kube-news:1.0.0
+    Image ID:       docker.io/library/import-2026-12-01@sha256:307549e7e8d6713d18adaafa73a86eb52544427fcaa31cf7bfe75143d782c2cf
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Tue, 01 Dec 2026 12:23:26 -0400
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   128Mi
+    Liveness:   http-get http://:8080/health delay=0s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:8080/ready delay=0s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Environment Variables from:
+      kube-news  ConfigMap  Optional: false
+    Environment:
+      DB_PASSWORD:  <set to the key 'password' in secret 'kube-news-db'>  Optional: false
+    Mounts:
+      /tmp from tmp (rw)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  tmp:
+    Type:        EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:      
+    SizeLimit:   <unset>
+QoS Class:       Burstable
+Node-Selectors:  <none>
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  6m21s                  default-scheduler  Successfully assigned nyx-prod/kube-news-6787b876bd-t4fpw to metacortex-control-plane
+  Normal   Pulled     6m16s                  kubelet            spec.containers{kube-news}: Container image "registry.metacortex.io/nyx/kube-news:1.0.0" already present on machine and can be accessed by the pod
+  Normal   Created    6m16s                  kubelet            spec.containers{kube-news}: Container created
+  Normal   Started    6m14s                  kubelet            spec.containers{kube-news}: Container started
+  Warning  Unhealthy  6m13s (x2 over 6m14s)  kubelet            spec.containers{kube-news}: Readiness probe failed: Get "http://10.244.0.10:8080/ready": dial tcp 10.244.0.10:8080: connect: connection refused
+  Warning  Unhealthy  6m11s                  kubelet            spec.containers{kube-news}: Liveness probe failed: Get "http://10.244.0.10:8080/health": dial tcp 10.244.0.10:8080: connect: connection refused

@@ -7,5 +7,20 @@
   "kernel": "6.8.0-40-generic",
   "packages": {
     "python3": "3.10.12-1~22.04"
+  },
+  "sshd": {
+    "Protocol": "2",
+    "LogLevel": "INFO",
+    "X11Forwarding": "yes",
+    "MaxAuthTries": "6",
+    "IgnoreRhosts": "yes",
+    "HostbasedAuthentication": "no",
+    "PermitRootLogin": "yes",
+    "PermitEmptyPasswords": "no"
+  },
+  "files": {
+    "sshd_config": { "mode": "644", "owner": "root", "group": "root" },
+    "ssh_host_private_keys": { "mode": "600", "owner": "root", "group": "root" },
+    "ssh_host_public_keys": { "mode": "644", "owner": "root", "group": "root" }
   }
 }

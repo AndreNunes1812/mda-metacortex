@@ -18,6 +18,11 @@
 **Decisão:** `catalog/hosts.yaml` é a fonte do desejado.  
 **Consequência:** drift é diff estruturado, não scraping de wiki.
 
+## ADR-5 — Onze regras CIS 5.2, veredito tri-estado
+
+**Decisão:** o produto do Roster é `roster baseline` sobre CIS 5.2.1–5.2.11. Ausência de evidência é `nao_verificado`, nunca `conforme`.  
+**Consequência:** hostname/kernel sozinhos não fecham o ticket.
+
 ## ADR-4 — Sem remediação
 
 **Contexto:** Ansible “corrigiria” o kernel.  

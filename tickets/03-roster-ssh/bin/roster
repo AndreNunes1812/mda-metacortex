@@ -15,7 +15,7 @@ def opts_from!(argv)
     json: false
   }
   OptionParser.new do |o|
-    o.banner = "uso: roster inventory|drift [--transport fixture|ssh] [--json]"
+    o.banner = "uso: roster baseline|inventory|drift [--transport fixture|ssh] [--json]"
     o.on("--transport NAME") { |v| options[:transport] = v }
     o.on("--catalog PATH") { |v| options[:catalog] = v }
     o.on("--fixtures PATH") { |v| options[:fixtures] = v }
@@ -36,6 +36,41 @@ cmd = ARGV.shift
 options = opts_from!(ARGV)
 
 case cmd
+when "baseline", nil, ""
+  cmd = "baseline" if cmd.nil? || cmd.empty?
+  data = rows(options)
+  payload = data.map do |r|
+    {
+      id: r[:host].id,
+      cliente: r[:host].cliente,
+      ambiente: r[:host].ambiente,
+      regras: r[:baseline].map do |b|
+        {
+          id: b.id,
+          titulo: b.titulo,
+          veredito: b.veredito,
+          esperado: b.esperado,
+          observado: b.observado,
+          nota: b.nota
+        }
+      end
+    }
+  end
+  if options[:json]
+    puts JSON.pretty_generate(payload)
+  else
+    payload.each do |h|
+      puts "#{h[:id]}  #{h[:cliente]}-#{h[:ambiente]}"
+      h[:regras].each do |b|
+        extra = b[:observado] ? "  obs=#{b[:observado]}" : ""
+        extra += "  (#{b[:nota]})" if b[:nota]
+        puts format("  %-6s %-10s %s%s", b[:id], b[:veredito], b[:titulo], extra)
+      end
+      puts
+    end
+  end
+  desvios = payload.flat_map { |h| h[:regras] }.count { |b| b[:veredito] == "desvio" }
+  exit(desvios.zero? ? 0 : 1)
 when "inventory"
   data = rows(options)
   if options[:json]
@@ -80,6 +115,6 @@ when "audit-script"
   warn "verbos de escrita: #{hits}"
   exit 1
 else
-  warn "uso: roster inventory|drift|audit-script"
+  warn "uso: roster baseline|inventory|drift|audit-script"
   exit 2
 end

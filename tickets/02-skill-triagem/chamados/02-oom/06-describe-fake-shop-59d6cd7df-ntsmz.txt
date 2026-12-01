@@ -1,0 +1,71 @@
+Name:             fake-shop-59d6cd7df-ntsmz
+Namespace:        orion-stg
+Priority:         0
+Service Account:  fake-shop
+Node:             metacortex-control-plane/172.21.0.2
+Start Time:       Tue, 01 Dec 2026 12:23:19 -0400
+Labels:           app=fake-shop
+                  app.kubernetes.io/instance=orion-stg
+                  app.kubernetes.io/managed-by=platform
+                  app.kubernetes.io/name=fake-shop
+                  app.kubernetes.io/part-of=orion
+                  pod-template-hash=59d6cd7df
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.11
+IPs:
+  IP:           10.244.0.11
+Controlled By:  ReplicaSet/fake-shop-59d6cd7df
+Containers:
+  fake-shop:
+    Container ID:   containerd://6e206660ea2ffadcf78f2c6929fea648f704078d00e2115218eac9346dbbd50b
+    Image:          registry.metacortex.io/orion/fake-shop:1.2.0
+    Image ID:       docker.io/library/import-2026-12-01@sha256:8d053c34d52e9dacf61ca9d3c73ee2141ba00919181e71198ec657207eb029fe
+    Port:           5000/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Tue, 01 Dec 2026 12:29:23 -0400
+      Finished:     Tue, 01 Dec 2026 12:29:25 -0400
+    Ready:          False
+    Restart Count:  6
+    Limits:
+      cpu:     200m
+      memory:  24Mi
+    Requests:
+      cpu:      100m
+      memory:   24Mi
+    Liveness:   tcp-socket :5000 delay=0s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  tcp-socket :5000 delay=0s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Environment:
+      DATABASE_URL:  <set to the key 'url' in secret 'fake-shop-db'>  Optional: false
+    Mounts:
+      /tmp from tmp (rw)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  tmp:
+    Type:        EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:      
+    SizeLimit:   <unset>
+QoS Class:       Burstable
+Node-Selectors:  <none>
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  6m22s                  default-scheduler  Successfully assigned orion-stg/fake-shop-59d6cd7df-ntsmz to metacortex-control-plane
+  Warning  Unhealthy  3m6s (x11 over 6m15s)  kubelet            spec.containers{fake-shop}: Readiness probe failed: dial tcp 10.244.0.11:5000: connect: connection refused
+  Normal   Pulled     21s (x7 over 6m17s)    kubelet            spec.containers{fake-shop}: Container image "registry.metacortex.io/orion/fake-shop:1.2.0" already present on machine and can be accessed by the pod
+  Normal   Created    21s (x7 over 6m17s)    kubelet            spec.containers{fake-shop}: Container created
+  Normal   Started    18s (x7 over 6m15s)    kubelet            spec.containers{fake-shop}: Container started
+  Warning  BackOff    12s (x15 over 6m9s)    kubelet            spec.containers{fake-shop}: Back-off restarting failed container fake-shop in pod fake-shop-59d6cd7df-ntsmz_orion-stg(098a3153-feff-4961-ac00-9be30ddad2b4)

@@ -1,0 +1,127 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{"metacortex.io/owner":"time-helio"},"labels":{"app":"encontros-tech","app.kubernetes.io/instance":"helio-dev","app.kubernetes.io/managed-by":"platform","app.kubernetes.io/name":"encontros-tech","app.kubernetes.io/part-of":"helio"},"name":"encontros-tech","namespace":"helio-dev"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"encontros-tech","app.kubernetes.io/instance":"helio-dev","app.kubernetes.io/managed-by":"platform","app.kubernetes.io/name":"encontros-tech","app.kubernetes.io/part-of":"helio"}},"template":{"metadata":{"labels":{"app":"encontros-tech","app.kubernetes.io/instance":"helio-dev","app.kubernetes.io/managed-by":"platform","app.kubernetes.io/name":"encontros-tech","app.kubernetes.io/part-of":"helio"}},"spec":{"automountServiceAccountToken":false,"containers":[{"env":[{"name":"DATABASE_URL","valueFrom":{"secretKeyRef":{"key":"url","name":"encontros-tech-db"}}}],"image":"registry.metacortex.io/helio/encontros-tech:2.4.0","livenessProbe":{"tcpSocket":{"port":5000}},"name":"encontros-tech","ports":[{"containerPort":5000}],"readinessProbe":{"tcpSocket":{"port":5000}},"resources":{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsNonRoot":true,"runAsUser":10001},"volumeMounts":[{"mountPath":"/tmp","name":"tmp"}]}],"serviceAccountName":"encontros-tech","volumes":[{"emptyDir":{},"name":"tmp"}]}}}}
+      metacortex.io/owner: time-helio
+    creationTimestamp: "2026-12-01T16:21:45Z"
+    generation: 1
+    labels:
+      app: encontros-tech
+      app.kubernetes.io/instance: helio-dev
+      app.kubernetes.io/managed-by: platform
+      app.kubernetes.io/name: encontros-tech
+      app.kubernetes.io/part-of: helio
+    name: encontros-tech
+    namespace: helio-dev
+    resourceVersion: "739"
+    uid: 4c040515-a17a-4c3d-821b-ee4b763d5c41
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: encontros-tech
+        app.kubernetes.io/instance: helio-dev
+        app.kubernetes.io/managed-by: platform
+        app.kubernetes.io/name: encontros-tech
+        app.kubernetes.io/part-of: helio
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: encontros-tech
+          app.kubernetes.io/instance: helio-dev
+          app.kubernetes.io/managed-by: platform
+          app.kubernetes.io/name: encontros-tech
+          app.kubernetes.io/part-of: helio
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - env:
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                key: url
+                name: encontros-tech-db
+          image: registry.metacortex.io/helio/encontros-tech:2.4.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            periodSeconds: 10
+            successThreshold: 1
+            tcpSocket:
+              port: 5000
+            timeoutSeconds: 1
+          name: encontros-tech
+          ports:
+          - containerPort: 5000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            periodSeconds: 10
+            successThreshold: 1
+            tcpSocket:
+              port: 5000
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /tmp
+            name: tmp
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: encontros-tech
+        serviceAccountName: encontros-tech
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - emptyDir: {}
+          name: tmp
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-01T16:21:46Z"
+      lastUpdateTime: "2026-12-01T16:21:46Z"
+      message: Deployment does not have minimum availability.
+      reason: MinimumReplicasUnavailable
+      status: "False"
+      type: Available
+    - lastTransitionTime: "2026-12-01T16:21:45Z"
+      lastUpdateTime: "2026-12-01T16:21:46Z"
+      message: ReplicaSet "encontros-tech-574cc479fc" is progressing.
+      reason: ReplicaSetUpdated
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    replicas: 1
+    terminatingReplicas: 0
+    unavailableReplicas: 1
+    updatedReplicas: 1
+kind: List
+metadata:
+  resourceVersion: ""

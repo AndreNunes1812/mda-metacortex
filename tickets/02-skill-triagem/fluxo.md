@@ -1,38 +1,32 @@
-# Fluxo executado — Ticket 02
+# Fluxo executado — Ticket 02 (refeito após revisão)
 
-A skill `.cursor/skills/metacortex-triagem/` empacota **este** fluxo. Não foi escrita de cabeça.
+A skill não nasceu do `cinco-comandos.sh` nem do YAML estático. Os três chamados foram plantados no cluster `kind-metacortex` e lidos pelo **mcp-server-kubernetes** com `ALLOW_ONLY_NON_DESTRUCTIVE_TOOLS=true`.
 
-## Ambiente
-
-- Docker ok; **kubectl e kind ausentes**. Não houve cluster nesta máquina.
-- Triagem rodou sobre YAML plantado + `triar.rb`. `cinco-comandos.sh nyx-prod` saiu com "kubectl ausente" (prova em `medicao/saidas/t02-kubectl.txt`).
-
-## Incidentes plantados (um defeito cada)
-
-| Fixture | Sintoma de plantão | O que o script viu |
-|---------|--------------------|--------------------|
-| `incidentes/01-seletor.yaml` | 503 com pods saudáveis | Service `app: kubenews` ≠ labels do pod |
-| `incidentes/02-oom-24mi.yaml` | CrashLoop / OOM | `limits.memory: 24Mi` no fake-shop (`orion-stg`) |
-| `incidentes/03-imagem-ausente.yaml` | ImagePullBackOff | `encontros-tech:2.4.0` fora de `loom-tags.txt` |
-
-O manifesto barrado do item 01 entrou como caso sujo (vários defeitos de uma vez).
-
-## O que o método evitou
-
-No seletor, a correção que "funciona" é copiar o typo ou etiquetar o pod. Isso fura 1.3/1.4. O veredito manda a skill `metacortex-manifests` alinhar os três lados aos quatro rótulos.
-
-No OOM, a correção que "funciona" é tirar o limit. O veredito proíbe.
-
-Na tag fantasma, a correção que "funciona" é Docker Hub ou `:latest`. O veredito manda o Loom.
-
-## Comandos de verdade desta sessão
+## Cluster
 
 ```bash
-ruby .cursor/skills/metacortex-triagem/scripts/triar.rb \
-  tickets/02-skill-triagem/incidentes/01-seletor.yaml \
-  tickets/02-skill-triagem/incidentes/loom-tags.txt
-# idem 02-oom-24mi.yaml, 03-imagem-ausente.yaml, manifesto-barrado.yaml
-# kube-news.yaml da T01 → nenhum incidente
+bash tickets/02-skill-triagem/cluster/plantar.sh
+# contexto: kind-metacortex
 ```
 
-Saídas gravadas em `medicao/saidas/`.
+Imagens `kube-news:1.0.0` e `fake-shop:1.2.0` entram via `kind load`. A tag `encontros-tech:2.4.0` **não** é carregada.
+
+## MCP
+
+`.cursor/mcp.json` aponta para `npx -y mcp-server-kubernetes` com o env não destrutivo. `tools/list` não devolveu `kubectl_delete`, `kubectl_generic`, `exec_in_pod`, `node_management` nem `cleanup`.
+
+```bash
+python3 .cursor/skills/metacortex-triagem/scripts/triagem_mcp.py
+```
+
+Por chamado: `kubectl_get` deploy, pods, services, endpoints, events Warning; `kubectl_describe` em cada pod. Saída bruta em `chamados/`.
+
+## Vereditos
+
+| Chamado | Namespace | Achado no cluster |
+|---------|-----------|-------------------|
+| 01 | nyx-prod | pods Running, Service `app: kubenews`, Endpoints sem `subsets` |
+| 02 | orion-stg | `OOMKilled` / 24Mi |
+| 03 | helio-dev | `ImagePullBackOff` tag `2.4.0` |
+
+Não foi chamado `kubectl_apply` na triagem.

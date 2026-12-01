@@ -1,0 +1,16 @@
+{
+  "result": {
+    "protocolVersion": "2024-11-05",
+    "capabilities": {
+      "prompts": {},
+      "resources": {},
+      "tools": {}
+    },
+    "serverInfo": {
+      "name": "kubernetes",
+      "version": "4.2.3"
+    }
+  },
+  "jsonrpc": "2.0",
+  "id": 1
+}

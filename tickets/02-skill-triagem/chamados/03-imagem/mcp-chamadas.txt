@@ -1,0 +1,6 @@
+kubectl_get {'resourceType': 'deployments', 'namespace': 'helio-dev', 'output': 'yaml'} -> 01-deployments.json (5309 bytes)
+kubectl_get {'resourceType': 'pods', 'namespace': 'helio-dev', 'output': 'json'} -> 02-pods.json (212 bytes)
+kubectl_get {'resourceType': 'services', 'namespace': 'helio-dev', 'output': 'yaml'} -> 03-services.yaml (1740 bytes)
+kubectl_get {'resourceType': 'endpoints', 'namespace': 'helio-dev', 'output': 'yaml'} -> 04-endpoints.yaml (954 bytes)
+kubectl_get {'resourceType': 'events', 'namespace': 'helio-dev', 'fieldSelector': 'type=Warning', 'output': 'json'} -> 05-events.json (1500 bytes)
+kubectl_describe pods/encontros-tech-574cc479fc-6qlfh

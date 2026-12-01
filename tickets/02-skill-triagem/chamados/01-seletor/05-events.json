@@ -1,0 +1,121 @@
+{
+  "events": [
+    {
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Liveness probe failed: Get \"http://10.244.0.5:8080/health\": dial tcp 10.244.0.5:8080: connect: connection refused",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "kube-news-6787b876bd-c9npg",
+        "namespace": "nyx-prod"
+      },
+      "firstTimestamp": "2026-12-01T16:21:50Z",
+      "lastTimestamp": "2026-12-01T16:21:50Z",
+      "count": 1
+    },
+    {
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Liveness probe failed: Get \"http://10.244.0.6:8080/health\": dial tcp 10.244.0.6:8080: connect: connection refused",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "kube-news-6787b876bd-2pq9r",
+        "namespace": "nyx-prod"
+      },
+      "firstTimestamp": "2026-12-01T16:21:51Z",
+      "lastTimestamp": "2026-12-01T16:21:51Z",
+      "count": 1
+    },
+    {
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: Get \"http://10.244.0.6:8080/ready\": dial tcp 10.244.0.6:8080: connect: connection refused",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "kube-news-6787b876bd-2pq9r",
+        "namespace": "nyx-prod"
+      },
+      "firstTimestamp": "2026-12-01T16:21:50Z",
+      "lastTimestamp": "2026-12-01T16:22:38Z",
+      "count": 5
+    },
+    {
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: Get \"http://10.244.0.5:8080/ready\": dial tcp 10.244.0.5:8080: connect: connection refused",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "kube-news-6787b876bd-c9npg",
+        "namespace": "nyx-prod"
+      },
+      "firstTimestamp": "2026-12-01T16:21:49Z",
+      "lastTimestamp": "2026-12-01T16:22:38Z",
+      "count": 7
+    },
+    {
+      "type": "Warning",
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container kube-news in pod kube-news-6787b876bd-c9npg_nyx-prod(85a3a261-e585-4c5e-84c8-e3e49c3b80b5)",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "kube-news-6787b876bd-c9npg",
+        "namespace": "nyx-prod"
+      },
+      "firstTimestamp": "2026-12-01T16:21:56Z",
+      "lastTimestamp": "2026-12-01T16:22:40Z",
+      "count": 7
+    },
+    {
+      "type": "Warning",
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container kube-news in pod kube-news-6787b876bd-2pq9r_nyx-prod(080e22e8-e1d0-4232-b44f-85f3957d8151)",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "kube-news-6787b876bd-2pq9r",
+        "namespace": "nyx-prod"
+      },
+      "firstTimestamp": "2026-12-01T16:21:56Z",
+      "lastTimestamp": "2026-12-01T16:22:41Z",
+      "count": 8
+    },
+    {
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: Get \"http://10.244.0.10:8080/ready\": dial tcp 10.244.0.10:8080: connect: connection refused",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "kube-news-6787b876bd-t4fpw",
+        "namespace": "nyx-prod"
+      },
+      "firstTimestamp": "2026-12-01T16:23:26Z",
+      "lastTimestamp": "2026-12-01T16:23:27Z",
+      "count": 2
+    },
+    {
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Liveness probe failed: Get \"http://10.244.0.9:8080/health\": dial tcp 10.244.0.9:8080: connect: connection refused",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "kube-news-6787b876bd-dpf8j",
+        "namespace": "nyx-prod"
+      },
+      "firstTimestamp": "2026-12-01T16:23:28Z",
+      "lastTimestamp": "2026-12-01T16:23:28Z",
+      "count": 1
+    },
+    {
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Liveness probe failed: Get \"http://10.244.0.10:8080/health\": dial tcp 10.244.0.10:8080: connect: connection refused",
+      "involvedObject": {
+        "kind": "Pod",
+        "name": "kube-news-6787b876bd-t4fpw",
+        "namespace": "nyx-prod"
+      },
+      "firstTimestamp": "2026-12-01T16:23:29Z",
+      "lastTimestamp": "2026-12-01T16:23:29Z",
+      "count": 1
+    }
+  ]
+}

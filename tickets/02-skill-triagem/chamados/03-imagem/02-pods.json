@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "name": "encontros-tech-574cc479fc-6qlfh",
+      "namespace": "helio-dev",
+      "kind": "Pod",
+      "status": "ImagePullBackOff",
+      "createdAt": "2026-12-01T16:21:46Z"
+    }
+  ]
+}

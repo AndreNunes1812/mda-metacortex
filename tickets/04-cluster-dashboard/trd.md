@@ -10,10 +10,10 @@
 **Decisão:** o dashboard chama `verificar.rb` e `triar.rb`. Não reimplementa o wiki.  
 **Consequência:** depende dos Tickets 01 e 02 de verdade.
 
-## ADR-3 — Sem cluster, YAML é a fonte
+## ADR-3 — Contexto corrente do kubeconfig
 
-**Decisão:** nesta máquina kubectl não existe; snapshot sai dos manifests T01/T02.  
-**Consequência:** a tela do desafio é reproduzível no Git.
+**Decisão:** `kube.py` lê `current-context` do kubeconfig e lista pods, deployments, services e eventos via `kubectl get` (somente leitura).  
+**Consequência:** a tela mostra o cluster do plantão, não quatro YAMLs fixos. Sem kubeconfig, listas vazias.
 
 ## ADR-4 — HTML estático + http.server da stdlib
 

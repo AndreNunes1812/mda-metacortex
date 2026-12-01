@@ -1,0 +1,22 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-01T16:21:38Z"
+    creationTimestamp: "2026-12-01T16:21:38Z"
+    labels:
+      app: kube-news
+      app.kubernetes.io/instance: nyx-prod
+      app.kubernetes.io/managed-by: platform
+      app.kubernetes.io/name: kube-news
+      app.kubernetes.io/part-of: nyx
+      endpoints.kubernetes.io/managed-by: endpoint-controller
+    name: kube-news
+    namespace: nyx-prod
+    resourceVersion: "670"
+    uid: d3e0ab9f-7e03-4046-b072-438379638f63
+kind: List
+metadata:
+  resourceVersion: ""

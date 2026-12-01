@@ -1,0 +1,6 @@
+kubectl_get {'resourceType': 'deployments', 'namespace': 'orion-stg', 'output': 'yaml'} -> 01-deployments.json (5185 bytes)
+kubectl_get {'resourceType': 'pods', 'namespace': 'orion-stg', 'output': 'json'} -> 02-pods.json (206 bytes)
+kubectl_get {'resourceType': 'services', 'namespace': 'orion-stg', 'output': 'yaml'} -> 03-services.yaml (1696 bytes)
+kubectl_get {'resourceType': 'endpoints', 'namespace': 'orion-stg', 'output': 'yaml'} -> 04-endpoints.yaml (839 bytes)
+kubectl_get {'resourceType': 'events', 'namespace': 'orion-stg', 'fieldSelector': 'type=Warning', 'output': 'json'} -> 05-events.json (2183 bytes)
+kubectl_describe pods/fake-shop-59d6cd7df-ntsmz

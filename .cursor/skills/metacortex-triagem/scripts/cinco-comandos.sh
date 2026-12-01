@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Cinco comandos de triagem, nesta ordem. Somente leitura.
+# Referência das cinco leituras. O caminho da skill é o MCP
+# (triagem_mcp.py), não este wrapper.
 # Uso: cinco-comandos.sh <namespace>
 set -euo pipefail
 NS="${1:?uso: cinco-comandos.sh <namespace>}"

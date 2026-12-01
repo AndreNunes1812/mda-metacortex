@@ -11,7 +11,8 @@ Skills T01 e T02 existem no Git. O plantão ainda não tem uma tela que mostre c
 
 ## O que entra
 
-- Página única: workloads, conformidade (T01), triagem (T02).
+- Página que lê o **contexto corrente do kubeconfig**.
+- Tabelas de pods, deployments, services e eventos Warning.
 - API somente GET.
 - Guardrail de escrita no código.
 
@@ -23,8 +24,8 @@ Skills T01 e T02 existem no Git. O plantão ainda não tem uma tela que mostre c
 
 ## Critérios de aceite
 
-1. Abrir o dashboard mostra kube-news (nyx-prod) como sem incidente de triagem e verificar.rb ok.
-2. Os três incidentes do T02 aparecem (seletor, OOM 24Mi, tag ausente).
+1. O snapshot declara `fonte: kubeconfig` e o `current-context`.
+2. Com cluster no contexto, a tela lista pods, deployments, services e eventos — não quatro YAMLs fixos.
 3. Requisição POST à API responde 405.
 4. `scripts/assert-readonly.sh` passa no código do dashboard e falha se alguém colar `kubectl apply`.
-5. Sem cluster local, a tela ainda funciona (fixtures T01/T02).
+5. Sem kubeconfig, a API devolve listas vazias e o erro do contexto — não inventa workload.

@@ -7,5 +7,15 @@
   "kernel": "5.15.0-91-generic",
   "packages": {
     "python3": "3.8.10-0ubuntu1"
-  }
+  },
+  "sshd": {
+    "LogLevel": "DEBUG",
+    "X11Forwarding": "no",
+    "MaxAuthTries": "4",
+    "IgnoreRhosts": "yes",
+    "HostbasedAuthentication": "no",
+    "PermitRootLogin": "no",
+    "PermitEmptyPasswords": "yes"
+  },
+  "files": {}
 }

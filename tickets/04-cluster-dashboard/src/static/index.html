@@ -8,54 +8,92 @@
     :root { --bg:#0f1419; --card:#1a2330; --line:#2c3a4d; --ok:#3dd68c; --bad:#ff6b6b; --warn:#f5c542; --txt:#e8eef5; --muted:#8aa0b8; }
     * { box-sizing: border-box; }
     body { margin:0; font-family: ui-sans-serif, system-ui, sans-serif; background:var(--bg); color:var(--txt); }
-    header { padding:20px 28px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:baseline; }
+    header { padding:20px 28px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
     h1 { margin:0; font-size:20px; font-weight:650; }
-    .badge { font-size:12px; color:var(--ok); border:1px solid var(--ok); padding:2px 8px; border-radius:99px; }
-    main { padding:24px 28px 48px; display:grid; gap:16px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
-    article { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
-    article h2 { margin:0 0 8px; font-size:16px; }
-    .meta { color:var(--muted); font-size:12px; margin-bottom:12px; }
-    .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:99px; margin-right:6px; }
-    .pill.ok { background:#163528; color:var(--ok); }
-    .pill.bad { background:#3a1518; color:var(--bad); }
-    .finding { font-size:13px; border-top:1px solid var(--line); padding-top:8px; margin-top:8px; }
-    .finding strong { color:var(--warn); }
-    pre { white-space:pre-wrap; font-size:11px; color:var(--muted); max-height:140px; overflow:auto; }
+    .badge { font-size:12px; color:var(--ok); border:1px solid var(--ok); padding:2px 8px; border-radius:99px; white-space:nowrap; }
+    main { padding:24px 28px 48px; display:grid; gap:20px; }
+    .meta { color:var(--muted); font-size:12px; }
+    section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; overflow:auto; }
+    h2 { margin:0 0 12px; font-size:15px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .bad { color:var(--bad); }
+    .ok { color:var(--ok); }
     .err { color:var(--bad); }
   </style>
 </head>
 <body>
   <header>
     <h1>Metacortex · cluster (somente leitura)</h1>
-    <span class="badge">GET · sem apply</span>
+    <span class="badge">GET · kubeconfig</span>
   </header>
   <main>
-    <p class="meta">Conformidade via skill T01 · triagem via skill T02. Construct / Loom / Roster não escrevem daqui.</p>
-    <div id="board" class="grid">Carregando snapshot…</div>
+    <p class="meta" id="ctx">Lendo contexto corrente…</p>
+    <section>
+      <h2>Pods</h2>
+      <table id="pods"><thead><tr><th>NS</th><th>Nome</th><th>Fase</th><th>Ready</th><th>Razão</th></tr></thead><tbody></tbody></table>
+    </section>
+    <section>
+      <h2>Deployments</h2>
+      <table id="deploys"><thead><tr><th>NS</th><th>Nome</th><th>Ready</th><th>Replicas</th></tr></thead><tbody></tbody></table>
+    </section>
+    <section>
+      <h2>Services</h2>
+      <table id="svcs"><thead><tr><th>NS</th><th>Nome</th><th>Tipo</th><th>Seletor</th></tr></thead><tbody></tbody></table>
+    </section>
+    <section>
+      <h2>Eventos Warning</h2>
+      <table id="evts"><thead><tr><th>NS</th><th>Objeto</th><th>Razão</th><th>Mensagem</th></tr></thead><tbody></tbody></table>
+    </section>
   </main>
   <script>
-    const board = document.getElementById("board");
+    const rows = (id, items, cols) => {
+      const tb = document.querySelector("#" + id + " tbody");
+      tb.innerHTML = "";
+      (items || []).forEach((it) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = cols.map((c) => `<td>${c(it)}</td>`).join("");
+        tb.appendChild(tr);
+      });
+      if (!(items || []).length) {
+        tb.innerHTML = `<tr><td colspan="5" class="meta">nenhum</td></tr>`;
+      }
+    };
+    const esc = (s) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
     fetch("/api/snapshot")
       .then((r) => r.json())
-      .then((data) => {
-        board.innerHTML = "";
-        data.workloads.forEach((w) => {
-          const el = document.createElement("article");
-          const ready = w.compliance.ready;
-          const clean = w.triage.clean;
-          const findings = w.triage.findings || [];
-          el.innerHTML = `
-            <h2>${w.id}</h2>
-            <div class="meta">${w.cliente}-${w.ambiente} · ${w.manifest}</div>
-            <span class="pill ${ready ? "ok" : "bad"}">verificar ${ready ? "ok" : "barra"}</span>
-            <span class="pill ${clean ? "ok" : "bad"}">triagem ${clean ? "limpa" : findings.length + " achado(s)"}</span>
-            ${findings.map((f) => `<div class="finding"><strong>${f.Sintoma || f.title}</strong><div>${f.Causa || ""}</div><div>${f.Próximo || ""}</div></div>`).join("")}
-          `;
-          board.appendChild(el);
-        });
+      .then((d) => {
+        const c = d.context || {};
+        document.getElementById("ctx").textContent =
+          c.erro ? ("erro: " + c.erro) : ("contexto " + (c.context || "?") + " · " + (c.kubeconfig || ""));
+        rows("pods", d.pods, [
+          (p) => esc(p.namespace),
+          (p) => esc(p.name),
+          (p) => esc(p.phase),
+          (p) => esc(p.ready),
+          (p) => `<span class="${(p.reasons||[]).length ? "bad" : "ok"}">${esc((p.reasons||[]).join(", ") || "—")}</span>`,
+        ]);
+        rows("deploys", d.deployments, [
+          (x) => esc(x.namespace),
+          (x) => esc(x.name),
+          (x) => esc(x.ready),
+          (x) => esc(x.replicas),
+        ]);
+        rows("svcs", d.services, [
+          (x) => esc(x.namespace),
+          (x) => esc(x.name),
+          (x) => esc(x.type),
+          (x) => esc(JSON.stringify(x.selector || {})),
+        ]);
+        rows("evts", d.events, [
+          (x) => esc(x.namespace),
+          (x) => esc(x.object),
+          (x) => `<span class="bad">${esc(x.reason)}</span>`,
+          (x) => esc(x.message),
+        ]);
       })
-      .catch((e) => { board.innerHTML = `<p class="err">${e}</p>`; });
+      .catch((e) => { document.getElementById("ctx").innerHTML = `<span class="err">${e}</span>`; });
   </script>
 </body>
 </html>

@@ -17,15 +17,15 @@ The HTTP server SHALL accept GET for `/` and `/api/snapshot`. POST, PUT, PATCH a
 - WHEN a file containing `kubectl apply` is present
 - THEN it exits 1
 
-### Requirement: Snapshot uses T01 and T02 skills
-The snapshot SHALL include verificar.rb results for the kube-news manifesto and triar.rb results for the three planted incidents.
+### Requirement: Snapshot reads the current kubeconfig context
+The snapshot SHALL read `current-context` from the kubeconfig and list pods, deployments, services and Warning events from that cluster. It SHALL NOT be built from a hardcoded list of YAML files.
 
-#### Scenario: healthy kube-news
-- GIVEN the T01 kube-news YAML
+#### Scenario: live context
+- GIVEN a kubeconfig with current-context set
 - WHEN snapshot is built
-- THEN compliance for that file is ready-to-apply true and triage findings are empty
+- THEN the payload includes `context.context`, `pods`, `deployments`, `services` and `events`
 
-#### Scenario: planted incidents
-- GIVEN the three T02 incident files
+#### Scenario: no kubeconfig
+- GIVEN the kubeconfig file is missing
 - WHEN snapshot is built
-- THEN triage lists selector mismatch, 24Mi OOM, and missing Loom tag
+- THEN lists are empty and `context.erro` is set

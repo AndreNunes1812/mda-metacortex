@@ -7,5 +7,20 @@
   "kernel": "5.15.0-91-generic",
   "packages": {
     "nginx": "1.18.0-6ubuntu14"
+  },
+  "sshd": {
+    "Protocol": "2",
+    "LogLevel": "INFO",
+    "X11Forwarding": "no",
+    "MaxAuthTries": "4",
+    "IgnoreRhosts": "yes",
+    "HostbasedAuthentication": "no",
+    "PermitRootLogin": "no",
+    "PermitEmptyPasswords": "no"
+  },
+  "files": {
+    "sshd_config": { "mode": "600", "owner": "root", "group": "root" },
+    "ssh_host_private_keys": { "mode": "600", "owner": "root", "group": "root" },
+    "ssh_host_public_keys": { "mode": "644", "owner": "root", "group": "root" }
   }
 }
